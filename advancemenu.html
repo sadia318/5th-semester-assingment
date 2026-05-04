@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menu Cards</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .menu-card {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .name {
+            font-weight: bold;
+            margin: 8px 0 4px;
+        }
+
+        .stars {
+            color: gold;
+            margin-bottom: 5px;
+        }
+
+        .price {
+            color: green;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btns {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        button {
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add {
+            background: #28a745;
+            color: white;
+        }
+
+        .cut {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navber">
+        <div class="container">
+            <a class="navbar-brand" href="#">FoodExpress</a>
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto header">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="advancemenu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="review.html">Review</a></li>
+                    <li class="nav-item"><a class="nav-link" href="product.html">Order</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Cart <span id="cart-count"
+                                class="badge bg-danger">0</span></a></li>
+                    <li> <button class="btn btn-primary order-now">Sing Up</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <input type="text" id="searchBox" class="form-control" placeholder="Search food...">
+    </div>
+
+
+    <div class="container text-center mt-3">
+        <button class="btn btn-primary category-btn" onclick="filterFood('all')">All</button>
+        <button class="btn btn-outline-primary category-btn" onclick="filterFood('burger')">Burger</button>
+        <button class="btn btn-outline-primary category-btn" onclick="filterFood('pizza')">Pizza</button>
+        <button class="btn btn-outline-primary category-btn" onclick="filterFood('chicken')">Chicken</button>
+        <button class="btn btn-outline-primary category-btn" onclick="filterFood('drink')">Drinks</button>
+    </div>
+
+
+
+
+
+
+    <div class="menu-card">
+
+
+        <div class="card">
+            <img src="/burger1.jpeg" alt="">
+            <div class="name">Burger</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$5.99</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/pizza.jpeg" alt="">
+            <div class="name">Pizza</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="price">$8.99</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/burger2.jpeg" alt="">
+            <div class="name">Burger</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$6.50</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/chicken.jpeg" alt="">
+            <div class="name">Chicken</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$4.20</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/burger3.jpeg" alt="">
+            <div class="name">Burger</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="price">$7.80</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/drinks.jpeg" alt="">
+            <div class="name">Drinks</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$5.00</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/chicken.jpeg" alt="">
+            <div class="name">Chicken</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$3.99</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/pizza2.jpeg" alt="">
+            <div class="name">Pizza</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="price">$2.99</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/drinks.jpeg" alt="">
+            <div class="name">Drinks</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="price">$9.50</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/chicken.jpeg" alt="">
+            <div class="name">Chicken</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$12.00</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/burger3.jpeg" alt="">
+            <div class="name">Burger</div>
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="price">$4.50</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/pizza2.jpeg" alt="">
+            <div class="name">Pizza</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$3.50</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+        <div class="card">
+            <img src="/drinks.jpeg" alt="">
+            <div class="name">Drinks</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$4.20</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="/burger3.jpeg" alt="">
+            <div class="name">Burger</div>
+            <div class="stars">⭐⭐⭐⭐☆</div>
+            <div class="price">$5.99</div>
+            <div class="btns">
+                <button class="add">Add To Cart</button>
+
+            </div>
+        </div>
+
+
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 FoodExpress | All Rights Reserved</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        let cartCount = 0;
+        const cartDisplay = document.getElementById('cart-count');
+
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                cartCount++;
+                cartDisplay.innerText = cartCount;
+            });
+        });
+    </script>
+
+
+
+
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <!-- ABOUT -->
+            <div class="footer-box">
+                <h3>FoodExpress</h3>
+                <p>Fast food delivery service with fresh taste and quick delivery to your doorstep anytime.</p>
+
+                <div class="social">
+                    <img src="/facbook.png" class="image">
+                    <img src="/instagram.jpeg" class="image">
+                    <img src="/twitter.png" class="image">
+                    <img src="/youtube.jpeg" class="image">
+
+                </div>
+            </div>
+
+            <!-- LINKS -->
+            <div class="footer-box">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Menu</a>
+                <a href="#">Review</a>
+                <a href="#">Order</a>
+                <a href="#">Cart</a>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-box">
+                <h3>Contact Info</h3>
+                <p>📍 Dhaka, Bangladesh</p>
+                <p>📞 +880 1234 567890</p>
+                <p>✉ foodexpress@gmail.com</p>
+            </div>
+
+            <!-- OPEN TIME -->
+            <div class="footer-box">
+                <h3>Opening Hours</h3>
+                <p>Mon - Fri: 9:00 AM - 11:00 PM</p>
+                <p>Saturday: 10:00 AM - 12:00 AM</p>
+                <p>Sunday: Closed</p>
+            </div>
+
+        </div>
+
+        <div class="copy">
+            © 2026 FoodExpress | All Rights Reserved
+        </div>
+
+    </footer>
+
+
+
+
+</body>
+
+</html>
